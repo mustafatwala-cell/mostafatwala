@@ -296,6 +296,9 @@
 
   .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
   .reveal.visible{opacity:1; transform:translateY(0);}
+  .case-link{margin-top:20px;}
+  .case-link a{font-family:var(--mono); font-size:12px; color:var(--navy); letter-spacing:0.02em;}
+  .case-link a:hover{color:var(--ink);}
 </style>
 </head>
 <body>
@@ -413,6 +416,31 @@
       <span class="eyebrow">Projects</span>
       <h2>Selected work</h2>
       <div class="sec-rule"></div>
+    </div>
+
+    <div class="panel project-panel reveal">
+      <div class="panel-head">
+        <span>ASTROHEALTH &mdash; Health Intelligence Engine</span>
+        <span>Team Project</span>
+      </div>
+      <div class="project-body">
+        <div class="project-top">
+          <div class="project-name">🛰️ ASTROHEALTH &mdash; Health Intelligence Engine</div>
+          <span class="role-tag">Role &middot; AI/ML Engine</span>
+        </div>
+        <p class="project-desc">An anomaly-detection engine for astronaut vital signs, built with Team AutoFlow for NASA Space Apps Challenge 2026. I built the Python engine: per-astronaut baselines, three detectors, a persistence gate and one structured event per incident.</p>
+        <div class="kw-title">What I built</div>
+        <div class="kw-list">
+          <span>Personal baseline (24h rhythm + sleep)</span><span>Z-score, Isolation Forest, trend detectors</span><span>Persistence gate</span><span>Event merging with evidence</span><span>Replayable event feed</span><span>Evaluation report</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item"><span class="k">Blind split</span><span class="v">4 of 4 injected events detected</span></div>
+          <div class="meta-item"><span class="k">Median alert</span><span class="v">55 min after onset</span></div>
+          <div class="meta-item"><span class="k">Review-level false alarms</span><span class="v">0.73 per astronaut-day</span></div>
+        </div>
+        <div class="tech-line"><b>Tech:</b> Python &middot; NumPy &middot; pandas &middot; scikit-learn &middot; Isolation Forest</div>
+        <div class="case-link"><a href="astrohealth.html">Read the case study &rarr;</a></div>
+      </div>
     </div>
 
     <div class="panel project-panel reveal">
