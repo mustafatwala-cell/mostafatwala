@@ -52,18 +52,21 @@ nav{display:flex;align-items:center;justify-content:space-between;max-width:1080
   .nav-links a{display:block;padding:16px 24px}.nav-toggle{display:block}
 }
 
-.xo-hero{display:grid;grid-template-columns:1fr 428px;grid-template-areas:"copy panel" "meta panel";gap:6px 64px;align-items:start;align-content:start;padding:150px 0 40px}
+.xo-hero{--board:clamp(300px,min(54vh,44vw),540px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy panel" "meta panel";gap:8px 56px;align-items:start;align-content:start;padding:112px 0 40px}
 .xo-copy{grid-area:copy}
-.xo-meta{grid-area:meta;margin-top:24px}
-.xo-panel{grid-area:panel;align-self:start}
-@media (max-width:940px){
-  .xo-hero{grid-template-columns:1fr;grid-template-areas:"copy" "panel" "meta";gap:22px;padding:104px 0 20px}
-  .xo-meta{margin-top:6px}
+.xo-meta{grid-area:meta;margin-top:26px}
+.xo-panel{grid-area:panel;width:calc(var(--board) + 72px);align-self:start}
+@media (max-height:840px) and (min-width:1001px){.xo-hero{padding-top:92px}}
+@media (max-height:760px) and (min-width:1001px){.xo-hero{padding-top:74px}}
+@media (max-width:1000px){
+  .xo-hero{--board:clamp(240px,min(54vh,calc(100vw - 56px)),540px);grid-template-columns:1fr;grid-template-areas:"copy" "panel" "meta";gap:20px;padding:100px 0 20px}
+  .xo-panel{width:min(100%,calc(var(--board) + 64px));margin:0 auto}
+  .xo-meta{margin-top:4px}
 }
-.xo-title{font-size:clamp(46px,11vw,104px);line-height:.92;letter-spacing:-.03em;margin:14px 0 6px;display:flex;align-items:baseline;gap:2px}
+.xo-title{font-size:clamp(42px,7.4vw,86px);line-height:.94;letter-spacing:-.03em;margin:12px 0 6px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
 .xo-title .x{color:var(--ink)}
 .xo-title .o{color:var(--brass);font-style:italic}
-.xo-title .tick{font-size:clamp(20px,3vw,30px);color:var(--navy);font-style:normal;margin-left:8px;letter-spacing:0}
+.xo-title .tick{font-size:clamp(15px,2.1vw,24px);color:var(--navy);font-style:normal;margin-left:8px;letter-spacing:0}
 .xo-lede{color:var(--text-muted);font-size:16.5px;max-width:470px;margin-top:14px}
 @media (max-width:520px){.xo-lede{font-size:15.5px}}
 .xo-lede b{color:var(--ink);font-weight:600}
@@ -100,15 +103,15 @@ nav{display:flex;align-items:center;justify-content:space-between;max-width:1080
 .xo-mode{flex:1;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--text-muted);background:transparent;border:1px solid var(--border-soft);border-radius:8px;padding:9px 6px;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
 .xo-mode:hover{color:var(--ink);border-color:var(--border)}
 .xo-mode[aria-selected="true"]{color:var(--ink);border-color:var(--brass);background:var(--brass-dim)}
-.xo-sub{padding:12px 16px 0;min-height:40px}
+.xo-sub{padding:11px 14px 0;min-height:36px}
 .xo-chips{display:flex;gap:6px;flex-wrap:wrap}
 .xo-chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:20px;padding:5px 11px;cursor:pointer;transition:.18s}
 .xo-chip:hover{color:var(--ink);border-color:var(--border)}
 .xo-chip[aria-pressed="true"]{color:#070b14;background:var(--brass);border-color:var(--brass)}
 .xo-note{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);letter-spacing:.03em}
 
-.xo-board-wrap{position:relative;padding:18px 16px 6px;display:flex;justify-content:center}
-.xo-board{position:relative;width:100%;max-width:360px;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0}
+.xo-board-wrap{position:relative;padding:16px 12px 4px;display:flex;justify-content:center}
+.xo-board{position:relative;width:100%;max-width:var(--board,360px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0}
 .xo-cell{position:relative;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;border-radius:6px;transition:background .2s var(--ease)}
 .xo-cell::before,.xo-cell::after{content:"";position:absolute;background:var(--border);pointer-events:none}
 .xo-cell::before{right:-1px;top:0;bottom:0;width:1px}
@@ -142,14 +145,14 @@ nav{display:flex;align-items:center;justify-content:space-between;max-width:1080
 .xo-win.show{display:block}
 .xo-win line{stroke:var(--brass);stroke-width:3.4;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(217,180,90,.55));stroke-dasharray:400;stroke-dashoffset:400;animation:xoDraw .38s var(--ease) forwards}
 
-.xo-score{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border-soft);margin-top:14px}
-.xo-score div{padding:11px 8px;text-align:center;border-right:1px solid var(--border-soft)}
-.xo-score div:last-child{border-right:0}
-.xo-score .k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px}
-.xo-score .v{font-family:var(--serif);font-size:20px;color:var(--ink);line-height:1.1}
+.xo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--border-soft);margin-top:12px;padding:11px 14px 13px}
+.xo-score{display:flex;align-items:baseline;gap:14px;min-width:0}
+.xo-score div{display:flex;align-items:baseline;gap:5px}
+.xo-score .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.xo-score .v{font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.1}
 .xo-score .v.x{color:var(--navy)}.xo-score .v.o{color:var(--brass)}
-.xo-actions{display:flex;gap:8px;padding:14px 16px 16px}
-.xo-btn{font-family:var(--sans);font-size:13px;font-weight:600;border-radius:7px;padding:11px 16px;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.xo-actions{display:flex;gap:8px;margin-left:auto}
+.xo-btn{font-family:var(--sans);font-size:12.5px;font-weight:600;border-radius:7px;padding:9px 13px;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
 .xo-btn:active{transform:translateY(1px)}
 .xo-btn-primary{flex:1;background:var(--navy);color:#070b14;box-shadow:var(--shadow-sm)}
 .xo-btn-primary:hover{background:#a3bfff;box-shadow:var(--shadow-md)}
@@ -186,6 +189,7 @@ nav{display:flex;align-items:center;justify-content:space-between;max-width:1080
 footer{border-top:1px solid var(--border-soft);padding:36px 0;text-align:center}
 footer p{font-size:13px;color:var(--text-faint)}
 footer .accent{color:var(--brass);font-weight:500}
+@media (max-width:520px){.wrap{padding:0 16px}nav{padding:16px}.xo-actions{flex:1 1 100%;margin-left:0}.xo-actions .xo-btn{flex:1}}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -269,15 +273,16 @@ footer .accent{color:var(--brass);font-weight:500}
         </div>
       </div>
 
-      <div class="xo-score">
-        <div><span class="k">X</span><span class="v x" id="scoreX">0</span></div>
-        <div><span class="k">Draws</span><span class="v" id="scoreD">0</span></div>
-        <div><span class="k">O</span><span class="v o" id="scoreO">0</span></div>
-      </div>
-
-      <div class="xo-actions">
-        <button class="xo-btn xo-btn-primary" type="button" id="xoNew">New round</button>
-        <button class="xo-btn xo-btn-ghost" type="button" id="xoReset">Reset score</button>
+      <div class="xo-foot">
+        <div class="xo-score">
+          <div><span class="k">X</span><span class="v x" id="scoreX">0</span></div>
+          <div><span class="k">Draws</span><span class="v" id="scoreD">0</span></div>
+          <div><span class="k">O</span><span class="v o" id="scoreO">0</span></div>
+        </div>
+        <div class="xo-actions">
+          <button class="xo-btn xo-btn-primary" type="button" id="xoNew">New round</button>
+          <button class="xo-btn xo-btn-ghost" type="button" id="xoReset">Reset score</button>
+        </div>
       </div>
 
       <div class="xo-online" id="xoOnline">
@@ -1179,3 +1184,4 @@ safe-buffer/index.js:
 </script>
 </body>
 </html>
+
